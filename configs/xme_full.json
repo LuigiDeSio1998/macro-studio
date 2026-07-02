@@ -1,0 +1,28 @@
+{
+  "window_title": "Parallels",
+  "steps": [
+    {"action": "click", "target": "credenziali", "coords": [-1435, 848], "wait": 3.0},
+    {"action": "click", "target": "scelta", "coords": [-1369, 908], "wait": 3.0},
+    {"action": "click", "target": "pin", "coords": [-1666, 764], "wait": 3.0},
+    {"action": "type", "text": "{pin}", "wait": 3.0},
+    {"action": "click", "target": "accedi", "coords": [-1248, 1038], "wait": 3.0},
+    {"action": "click", "target": "xme", "coords": [-1866, 482], "wait": 3.0},
+    {"action": "wait", "wait": 7.0},
+    {"action": "click", "target": "ok", "coords": [-1441, 941], "wait": 3.0},
+    {"action": "click", "target": "Pratiche", "coords": [-1419, 788], "wait": 3.0},
+    {"action": "click", "target": "work", "coords": [-1365, 794], "wait": 3.0},
+    {"action": "confirm", "text": "Login completato. Procedere con ricerca ed export?"},
+    {"action": "click", "target": "query", "coords": [-1284, 705]},
+    {"action": "click", "target": "nomequery", "coords": [-1518, 809]},
+    {"action": "click", "target": "data", "coords": [-885, 584]},
+    {"action": "click", "target": "tipo", "coords": [-697, 578]},
+    {"action": "click", "target": "esegui f1", "coords": [-2800, 195]},
+    {"action": "right_click", "target": "menu", "coords": [-1425, 983], "wait": 1.0},
+    {"action": "click", "target": "export", "coords": [-1278, 147], "wait": 1.0},
+    {"action": "click", "target": "excel", "coords": [-1060, 227], "wait": 1.0},
+    {"action": "double_click", "target": "file", "coords": [-1951, 455], "wait": 1.0},
+    {"action": "click", "target": "yes", "coords": [-1351, 962], "wait": 1.0},
+    {"action": "click", "target": "paginadownload", "coords": [-174, 1590], "wait": 1.0},
+    {"action": "double_click", "target": "downloadfile", "coords": [-2490, 339], "wait": 1.0}
+  ]
+}

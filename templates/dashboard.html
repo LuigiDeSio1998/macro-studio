@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Macro Studio</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+  .header { background: #1e293b; padding: 18px 30px; border-bottom: 1px solid #334155; }
+  .header h1 { font-size: 22px; font-weight: 600; }
+  .header span { color: #64748b; font-size: 13px; }
+  .container { max-width: 950px; margin: 0 auto; padding: 20px; }
+
+  .card { background: #1e293b; border-radius: 8px; margin-bottom: 10px; padding: 14px 18px; display: flex; align-items: center; gap: 8px; border: 1px solid #334155; transition: border-color 0.2s; }
+  .card:hover { border-color: #475569; }
+  .card.running { border-color: #eab308; }
+  .card.done { border-color: #22c55e; }
+  .card.error { border-color: #ef4444; }
+  .info { flex: 1; min-width: 160px; }
+  .info .name { font-size: 14px; font-weight: 600; cursor: pointer; }
+  .info .name:hover { color: #60a5fa; }
+  .info .meta { font-size: 11px; color: #64748b; margin-top: 2px; }
+
+  .status { font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 500; white-space: nowrap; }
+  .status.idle { background: #334155; color: #94a3b8; }
+  .status.running { background: #713f12; color: #facc15; }
+  .status.done { background: #14532d; color: #4ade80; }
+  .status.error { background: #7f1d1d; color: #fca5a5; }
+  .status.stopped { background: #7f1d1d; color: #fca5a5; }
+
+  button { border: none; border-radius: 5px; padding: 5px 10px; font-size: 11px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+  .btn-run { background: #2563eb; color: white; }
+  .btn-stop { background: #dc2626; color: white; }
+  .btn-stop:hover { background: #b91c1c; }
+  .btn-run:hover { background: #1d4ed8; }
+  .btn-run:disabled { background: #1e3a5f; color: #64748b; cursor: not-allowed; }
+  .btn-dbg { background: #7c3aed; color: white; }
+  .btn-dbg:hover { background: #6d28d9; }
+  .btn-dbg:disabled { background: #3b1f6e; color: #64748b; cursor: not-allowed; }
+  .btn-edit { background: #334155; color: #e2e8f0; }
+  .btn-edit:hover { background: #475569; }
+  .btn-add { background: #166534; color: #bbf7d0; }
+  .btn-add:hover { background: #15803d; }
+  .btn-dup { background: #1e3a5f; color: #93c5fd; }
+  .btn-dup:hover { background: #1e40af; color: #bfdbfe; }
+  .btn-del { background: transparent; color: #64748b; font-size: 11px; padding: 3px 6px; }
+  .btn-del:hover { background: #7f1d1d; color: #fca5a5; }
+
+  .actions { display: flex; gap: 3px; align-items: center; }
+
+  .output { background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 10px; margin-top: 6px; font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 11px; white-space: pre-wrap; max-height: 160px; overflow-y: auto; display: none; color: #94a3b8; }
+  .output.show { display: block; }
+
+  .section-title { font-size: 12px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 8px; }
+  .log-entry { font-size: 11px; padding: 4px 12px; color: #94a3b8; border-left: 2px solid #334155; margin-bottom: 2px; }
+  .log-entry.done { border-left-color: #22c55e; }
+  .log-entry.error { border-left-color: #ef4444; }
+  .log-entry.running { border-left-color: #eab308; }
+
+  .refresh { font-size: 11px; color: #475569; text-align: center; margin-top: 16px; }
+
+  input.rename { background: #0f172a; border: 1px solid #334155; color: #e2e8f0; padding: 2px 6px; border-radius: 4px; font-size: 13px; width: 140px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Macro Studio</h1>
+  <span>Libreria macro · localhost:5001</span>
+</div>
+
+<div class="container">
+
+  <div class="section-title">Macro disponibili</div>
+  <div id="container"><p style="color:#64748b;text-align:center;padding:20px;">Caricamento...</p></div>
+
+  <button class="btn-add" onclick="newMacro()" style="margin-top:8px;">➕ Nuova macro</button>
+
+  <div class="section-title">Log esecuzioni</div>
+  <div id="log"></div>
+
+  <div class="refresh">Aggiornamento: <span id="updated">--:--:--</span></div>
+</div>
+
+<script>
+async function load() {
+  const [configsRes, logsRes] = await Promise.all([
+    fetch('/api/configs'),
+    fetch('/api/logs')
+  ]);
+  const configs = await configsRes.json();
+  const logs = await logsRes.json();
+  render(configs);
+  renderLog(logs);
+  document.getElementById('updated').textContent = new Date().toLocaleTimeString();
+}
+
+function render(configs) {
+  const html = configs.map(c => `
+    <div class="card ${c.status}" id="card-${c.id}">
+      <div class="info">
+        <div class="name" onclick="renamePrompt('${c.id}')" title="Clicca per rinominare">${c.name}</div>
+        <div class="meta">${c.steps} passi · ${c.window || 'nessuna finestra'}</div>
+      </div>
+      <span class="status ${c.status}" id="st-${c.id}">${statusText(c.status)}</span>
+      <div class="actions">
+        <button class="btn-run" id="btn-${c.id}" onclick="run('${c.id}')" ${c.status === 'running' ? 'disabled' : ''}>▶</button>
+        <button class="btn-stop" id="btn-stop-${c.id}" onclick="stop('${c.id}')" ${c.status === 'running' ? '' : 'style=display:none'}>■</button>
+        <button class="btn-dbg" id="btn-dbg-${c.id}" onclick="terminal('${c.id}', 'debug')" ${c.status === 'running' ? 'disabled' : ''}>🐛</button>
+        <button class="btn-edit" onclick="terminal('${c.id}', 'edit')">🔧</button>
+        <button class="btn-add" onclick="terminal('${c.id}', 'add')">➕</button>
+        <button class="btn-dup" onclick="duplicate('${c.id}')" title="Duplica">📋</button>
+        <button class="btn-del" onclick="deleteMacro('${c.id}')" title="Elimina">✕</button>
+      </div>
+    </div>
+    <div class="output" id="out-${c.id}"></div>
+  `).join('');
+  document.getElementById('container').innerHTML = html || '<p style="color:#64748b;padding:10px;">Nessuna macro. Clicca "Nuova macro".</p>';
+}
+
+function statusText(s) {
+  return {idle: 'PRONTO', running: 'IN CORSO', done: 'OK', error: 'ERRORE', stopped: 'STOPPATO'}[s] || s;
+}
+
+function renderLog(logs) {
+  if (!logs.length) {
+    document.getElementById('log').innerHTML = '<p class="log-entry">Nessuna esecuzione</p>';
+    return;
+  }
+  document.getElementById('log').innerHTML = logs.map(l =>
+    `<div class="log-entry ${l.status}">${l.ts} · ${l.gestionale} · ${l.status.toUpperCase()}</div>`
+  ).join('');
+}
+
+// -------------------------- azioni --------------------------
+
+function newMacro() {
+  const name = prompt('Nome nuova macro:');
+  if (!name) return;
+  terminal(name, 'add');
+}
+
+async function deleteMacro(id) {
+  if (!confirm(`Eliminare "${id}"?`)) return;
+  await fetch('/api/configs/' + id, {method: 'DELETE'});
+  location.reload();
+}
+
+async function duplicate(id) {
+  const name = prompt('Nome copia:', id + '_copia');
+  if (!name) return;
+  const res = await fetch('/api/configs/' + id + '/duplicate', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({name: name})
+  });
+  if (res.ok) {
+    location.reload();
+  } else {
+    const data = await res.json();
+    alert(data.error || 'Errore');
+  }
+}
+
+async function renamePrompt(id) {
+  const curName = id.replace(/_/g, ' ').toUpperCase();
+  const name = prompt('Nuovo nome:', id);
+  if (!name || name === id) return;
+  const res = await fetch('/api/configs/' + id + '/rename', {
+    method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({name: name})
+  });
+  if (res.ok) {
+    location.reload();
+  } else {
+    const data = await res.json();
+    alert(data.error || 'Errore');
+  }
+}
+
+function terminal(id, action) {
+  fetch('/api/terminal/' + id, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({action: action})
+  });
+}
+
+async function run(id) {
+  const btn = document.getElementById('btn-' + id);
+  const btnDbg = document.getElementById('btn-dbg-' + id);
+  const st = document.getElementById('st-' + id);
+  const card = document.getElementById('card-' + id);
+  const out = document.getElementById('out-' + id);
+
+  btn.disabled = btnDbg.disabled = true;
+  st.textContent = 'IN CORSO'; st.className = 'status running';
+  card.className = 'card running';
+  out.classList.remove('show');
+
+  await fetch('/api/run/' + id, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({debug: false})
+  });
+
+  for (let i = 0; i < 60; i++) {
+    await new Promise(r => setTimeout(r, 1000));
+    const res = await fetch('/api/status/' + id);
+    const data = await res.json();
+    if (data.status === 'done' || data.status === 'error') {
+      st.textContent = data.status === 'done' ? 'OK' : 'ERRORE';
+      st.className = 'status ' + data.status;
+      card.className = 'card ' + data.status;
+      btn.disabled = btnDbg.disabled = false;
+      if (data.output.trim()) { out.textContent = data.output; out.classList.add('show'); }
+      load();
+      return;
+    }
+  }
+  st.textContent = 'TIMEOUT'; st.className = 'status error';
+  card.className = 'card error';
+  btn.disabled = btnDbg.disabled = false;
+  load();
+}
+
+async function stop(id) {
+  await fetch('/api/stop/' + id, {method: 'POST'});
+  load();
+}
+
+setInterval(load, 10000);
+load();
+</script>
+</body>
+</html>

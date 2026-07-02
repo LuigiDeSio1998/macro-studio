@@ -1,0 +1,73 @@
+{
+  "window_title": "HTML5",
+  "steps": [
+    {
+      "action": "click",
+      "target": "query",
+      "offset": [
+        1134,
+        717
+      ]
+    },
+    {
+      "action": "click",
+      "target": "export",
+      "offset": [
+        951,
+        821
+      ]
+    },
+    {
+      "action": "click",
+      "target": "domani",
+      "offset": [
+        1472,
+        644
+      ]
+    },
+    {
+      "action": "click",
+      "target": "appuntamento",
+      "offset": [
+        1580,
+        586
+      ]
+    },
+    {
+      "action": "click",
+      "target": "query",
+      "offset": [
+        65,
+        195
+      ]
+    },
+    {
+      "action": "drag",
+      "target": "scrollo",
+      "offset": [
+        120,
+        915
+      ],
+      "offset_end": [
+        449,
+        911
+      ]
+    },
+    {
+      "action": "click",
+      "target": "nascondi",
+      "offset": [
+        1828,
+        294
+      ]
+    },
+    {
+      "action": "click",
+      "target": "selpratiche",
+      "offset": [
+        56,
+        465
+      ]
+    }
+  ]
+}

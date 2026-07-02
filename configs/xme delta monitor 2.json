@@ -1,0 +1,117 @@
+{
+  "window_title": "HTML5",
+  "steps": [
+    {
+      "action": "click",
+      "target": "query",
+      "offset": [
+        1613,
+        717
+      ]
+    },
+    {
+      "action": "click",
+      "target": "export",
+      "offset": [
+        1359,
+        821
+      ]
+    },
+    {
+      "action": "click",
+      "target": "domani",
+      "offset": [
+        2007,
+        642
+      ]
+    },
+    {
+      "action": "click",
+      "target": "appu.",
+      "offset": [
+        2195,
+        588
+      ]
+    },
+    {
+      "action": "click",
+      "target": "query",
+      "offset": [
+        95,
+        203
+      ]
+    },
+    {
+      "action": "confirm",
+      "text": "Procedere ?"
+    },
+    {
+      "action": "click",
+      "target": "selpratiche",
+      "offset": [
+        60,
+        960
+      ]
+    },
+    {
+      "action": "click",
+      "target": "mail",
+      "offset": [
+        653,
+        989
+      ]
+    },
+    {
+      "action": "wait",
+      "wait": 3.0
+    },
+    {
+      "action": "click",
+      "target": "elimina",
+      "offset": [
+        1038,
+        669
+      ]
+    },
+    {
+      "action": "click",
+      "target": "elimina",
+      "offset": [
+        1038,
+        668
+      ]
+    },
+    {
+      "action": "click",
+      "target": "selmail",
+      "offset": [
+        1532,
+        671
+      ]
+    },
+    {
+      "action": "click",
+      "target": "selnome",
+      "offset": [
+        1271,
+        695
+      ]
+    },
+    {
+      "action": "click",
+      "target": "conferma",
+      "offset": [
+        1463,
+        1097
+      ]
+    },
+    {
+      "action": "click",
+      "target": "inviamail",
+      "offset": [
+        1851,
+        1155
+      ]
+    }
+  ]
+}

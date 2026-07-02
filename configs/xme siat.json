@@ -1,0 +1,80 @@
+{
+  "window_title": "Parallels Client",
+  "steps": [
+    {
+      "action": "click",
+      "target": "menu query2",
+      "offset": [1133, 716]
+    },
+    {
+      "action": "click",
+      "target": "export2",
+      "offset": [980, 602]
+    },
+    {
+      "action": "click",
+      "target": "data oggi2",
+      "offset": [1469, 599]
+    },
+    {
+      "action": "click",
+      "target": "appu2",
+      "offset": [1584, 588]
+    },
+    {
+      "action": "click",
+      "target": "query2",
+      "offset": [90, 196]
+    },
+    {
+      "action": "drag",
+      "target": "scroll_orizzontale",
+      "offset": [293, 894],
+      "offset_end": [545, 909],
+      "wait": 0.15
+    },
+    {
+      "action": "click",
+      "target": "nascondi",
+      "offset": [1844, 290]
+    },
+    {
+      "action": "right_click",
+      "target": "tendina",
+      "offset": [1173, 488],
+      "wait": 0.15
+    },
+    {
+      "action": "click",
+      "target": "esportazione",
+      "offset": [1285, 172]
+    },
+    {
+      "action": "click",
+      "target": "excel",
+      "offset": [1486, 229]
+    },
+    {
+      "action": "double_click",
+      "target": "file",
+      "offset": [1073, 459]
+    },
+    {
+      "action": "click",
+      "target": "yes",
+      "offset": [1051, 672],
+      "wait": 0.1
+    },
+    {
+      "action": "click",
+      "target": "download",
+      "offset": [1751, 996],
+      "wait": 0.2
+    },
+    {
+      "action": "double_click",
+      "target": "download file",
+      "offset": [436, 350]
+    }
+  ]
+}
